@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>量化策略雷达 | QuantRadar Pro</title>
+  <meta name="description" content="基于五大量化指标维度，智能匹配A股、H股、美股最典型投资标的的专业量化策略系统">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background particles -->
+  <div class="bg-grid"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" stroke="url(#grad1)" stroke-width="2" fill="none"/>
+            <circle cx="14" cy="14" r="5" fill="url(#grad1)"/>
+            <defs>
+              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#6366f1"/>
+                <stop offset="100%" style="stop-color:#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-main">QuantRadar</span>
+          <span class="logo-sub">PRO</span>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        <span>2025年实时策略</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">AI量化策略系统 · 五维指标体系</div>
+      <h1 class="hero-title">
+        找到你的<br>
+        <span class="gradient-text">最优投资风格</span>
+      </h1>
+      <p class="hero-desc">基于趋势、动量、波动率、成交量、市场情绪五大维度，智能匹配<br>A股 · H股 · 美股 2025年至今最典型标的</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">5</span>
+          <span class="stat-label">策略风格</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num">20+</span>
+          <span class="stat-label">核心指标</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num">45</span>
+          <span class="stat-label">精选标的</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit-ring ring-1"></div>
+      <div class="orbit-ring ring-2"></div>
+      <div class="orbit-ring ring-3"></div>
+      <div class="orbit-center">
+        <span>量化</span>
+        <span class="small">策略</span>
+      </div>
+      <div class="orbit-dot dot-1" title="趋势">趋</div>
+      <div class="orbit-dot dot-2" title="动量">动</div>
+      <div class="orbit-dot dot-3" title="波动">波</div>
+      <div class="orbit-dot dot-4" title="量能">量</div>
+      <div class="orbit-dot dot-5" title="情绪">情</div>
+    </div>
+  </section>
+
+  <!-- Strategy Selector -->
+  <section class="strategy-section">
+    <div class="section-header">
+      <h2>选择你的策略风格</h2>
+      <p>五种风格覆盖散户到机构的全部需求，选择最符合你的投资哲学</p>
+    </div>
+
+    <div class="strategy-tabs" id="strategyTabs">
+      <button class="tab-btn active" data-style="0" id="tab-0">
+        <div class="tab-icon">🌊</div>
+        <div class="tab-info">
+          <div class="tab-name">散户惯性型</div>
+          <div class="tab-freq">持仓数天~数周</div>
+        </div>
+        <div class="tab-pct">~40%</div>
+      </button>
+      <button class="tab-btn" data-style="1" id="tab-1">
+        <div class="tab-icon">⚡</div>
+        <div class="tab-info">
+          <div class="tab-name">短线波段型</div>
+          <div class="tab-freq">持仓1~5天</div>
+        </div>
+        <div class="tab-pct">~25%</div>
+      </button>
+      <button class="tab-btn" data-style="2" id="tab-2">
+        <div class="tab-icon">🎯</div>
+        <div class="tab-info">
+          <div class="tab-name">趋势跟踪型</div>
+          <div class="tab-freq">持仓数周~数月</div>
+        </div>
+        <div class="tab-pct">~20%</div>
+      </button>
+      <button class="tab-btn" data-style="3" id="tab-3">
+        <div class="tab-icon">🔄</div>
+        <div class="tab-info">
+          <div class="tab-name">情绪逆转型</div>
+          <div class="tab-freq">持仓不定，低频</div>
+        </div>
+        <div class="tab-pct">~10%</div>
+      </button>
+      <button class="tab-btn" data-style="4" id="tab-4">
+        <div class="tab-icon">🤖</div>
+        <div class="tab-info">
+          <div class="tab-name">专业量化型</div>
+          <div class="tab-freq">多时框，动态</div>
+        </div>
+        <div class="tab-pct">~5%</div>
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-grid" id="mainContent">
+      <!-- Left: Strategy Detail -->
+      <div class="strategy-detail" id="strategyDetail">
+        <!-- Filled by JS -->
+      </div>
+
+      <!-- Middle: Radar Chart -->
+      <div class="radar-panel">
+        <div class="panel-title">维度权重雷达</div>
+        <div class="radar-wrap">
+          <canvas id="radarChart" width="320" height="320"></canvas>
+        </div>
+        <div class="radar-legend">
+          <div class="legend-item"><span class="dot trend"></span>趋势跟随</div>
+          <div class="legend-item"><span class="dot momentum"></span>动量/震荡</div>
+          <div class="legend-item"><span class="dot volatility"></span>波动率</div>
+          <div class="legend-item"><span class="dot volume"></span>成交量</div>
+          <div class="legend-item"><span class="dot sentiment"></span>市场情绪</div>
+        </div>
+      </div>
+
+      <!-- Right: Indicators -->
+      <div class="indicators-panel" id="indicatorsPanel">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Stocks Section -->
+  <section class="stocks-section">
+    <div class="section-header">
+      <h2>2025年至今 · 最典型标的推荐</h2>
+      <p id="stockSectionDesc">当前策略风格下，各市场表现最契合的优质标的</p>
+    </div>
+
+    <div class="market-tabs" id="marketTabs">
+      <button class="market-btn active" data-market="a" id="mkt-a">🇨🇳 A股</button>
+      <button class="market-btn" data-market="h" id="mkt-h">🇭🇰 H股</button>
+      <button class="market-btn" data-market="us" id="mkt-us">🇺🇸 美股</button>
+    </div>
+
+    <div class="stocks-grid" id="stocksGrid">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+  <!-- Indicator Legend -->
+  <section class="legend-section">
+    <div class="section-header">
+      <h2>五大指标维度全览</h2>
+      <p>理解每个维度背后的逻辑，是构建稳健策略的核心基础</p>
+    </div>
+    <div class="legend-grid">
+      <div class="legend-card" id="leg-trend">
+        <div class="legend-icon">📈</div>
+        <div class="legend-title">趋势跟随类</div>
+        <div class="legend-subtitle">判断方向</div>
+        <div class="legend-indicators">
+          <span class="ind-tag">EMA</span><span class="ind-tag">MACD</span><span class="ind-tag">ADX</span>
+        </div>
+        <p class="legend-desc">回答"现在涨还是跌"。ADX>25才做趋势，避免震荡中频繁被打。</p>
+      </div>
+      <div class="legend-card" id="leg-momentum">
+        <div class="legend-icon">🔥</div>
+        <div class="legend-title">动量/震荡类</div>
+        <div class="legend-subtitle">判断动能与转折</div>
+        <div class="legend-indicators">
+          <span class="ind-tag">RSI</span><span class="ind-tag">KDJ</span><span class="ind-tag">CCI</span>
+        </div>
+        <p class="legend-desc">回答"涨太快还是跌太狠"。捕捉超买超卖与背离，震荡市利器。</p>
+      </div>
+      <div class="legend-card" id="leg-volatility">
+        <div class="legend-icon">🌪️</div>
+        <div class="legend-title">波动率类</div>
+        <div class="legend-subtitle">管理风险</div>
+        <div class="legend-indicators">
+          <span class="ind-tag">ATR</span><span class="ind-tag">布林带</span><span class="ind-tag">HV</span>
+        </div>
+        <p class="legend-desc">回答"今天市场有多疯"。ATR动态止损，波动大时强制减仓。</p>
+      </div>
+      <div class="legend-card" id="leg-volume">
+        <div class="legend-icon">💧</div>
+        <div class="legend-title">成交量/资金流类</div>
+        <div class="legend-subtitle">验证信号真伪</div>
+        <div class="legend-indicators">
+          <span class="ind-tag">OBV</span><span class="ind-tag">VWAP</span><span class="ind-tag">MFI</span>
+        </div>
+        <p class="legend-desc">回答"这波上涨有人跟吗"。过滤无量假突破，提升信号质量。</p>
+      </div>
+      <div class="legend-card" id="leg-sentiment">
+        <div class="legend-icon">🧠</div>
+        <div class="legend-title">市场情绪/另类数据</div>
+        <div class="legend-subtitle">感知极端情绪</div>
+        <div class="legend-indicators">
+          <span class="ind-tag">PCR</span><span class="ind-tag">VIX</span><span class="ind-tag">融资余额</span>
+        </div>
+        <p class="legend-desc">回答"对手盘在想什么"。别人贪婪我恐惧，别人恐惧我贪婪。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">QuantRadar PRO</div>
+      <p class="footer-disc">⚠️ 本系统仅供量化学习参考，不构成任何投资建议。股市有风险，投资需谨慎。所有数据基于2025年公开市场信息，历史表现不代表未来收益。</p>
+      <p class="footer-copy">© 2025 QuantRadar Pro · 五维量化策略体系</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
